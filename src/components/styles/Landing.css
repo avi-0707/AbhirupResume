@@ -107,7 +107,6 @@
   opacity: 0;
 }
 .character-model {
-  height: 80%;
   height: 80vh;
   position: absolute;
   max-width: 1920px;
@@ -232,7 +231,8 @@
   flex-direction: column;
   justify-content: center;
   pointer-events: auto;
-  padding: 0 10px;
+  padding: 0 16px;
+  box-sizing: border-box;
 }
 
 .hero-badges {
@@ -245,9 +245,9 @@
 .hero-badge {
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid rgba(0, 0, 0, 0.06);
-  padding: 6px 14px;
+  padding: 8px 16px;
   border-radius: 20px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   color: #6B7280;
   letter-spacing: 0.2px;
@@ -255,11 +255,11 @@
 }
 
 .hero-headline {
-  font-size: clamp(3.25rem, 5.5vw, 5rem);
-  line-height: 1.08;
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  line-height: 1.1;
   font-weight: 700;
   color: #1F2937;
-  letter-spacing: -2px;
+  letter-spacing: -1.5px;
   margin: 0 0 20px 0;
   font-family: "Space Grotesk", sans-serif;
 }
@@ -271,10 +271,10 @@
 }
 
 .hero-subtitle {
-  font-size: 16px;
+  font-size: 1rem;
   color: #6B7280;
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.6;
   margin: 0 0 32px 0;
   max-width: 480px;
   font-family: "Inter", sans-serif;
@@ -290,13 +290,15 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 12px 24px;
+  padding: 14px 28px;
+  min-height: 44px;
   border-radius: 30px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   font-family: "Inter", sans-serif;
+  box-sizing: border-box;
 }
 
 .btn-primary {
@@ -392,30 +394,41 @@
 
 @media screen and (max-width: 1024px) {
   .hero-content {
-    top: 35%;
+    top: 42%;
     left: 50%;
     transform: translate(-50%, -50%);
     text-align: center;
     align-items: center;
-    max-width: 500px;
+    max-width: 90%;
+    padding: 0 16px;
   }
   .hero-badges {
     justify-content: center;
   }
   .hero-headline {
-    font-size: 32px;
+    font-size: clamp(2.2rem, 7vw, 3.2rem);
   }
   .hero-subtitle {
-    font-size: 14px;
+    font-size: 1rem;
     margin-bottom: 24px;
   }
   .hero-buttons {
     flex-direction: column;
     width: 100%;
-    gap: 10px;
+    gap: 12px;
   }
   .btn {
     width: 100%;
+    max-width: 340px;
+  }
+  .character-model {
+    transform: translateX(-50%) scale(0.55);
+    bottom: 0;
+    height: 55vh;
+    opacity: 0.85;
+  }
+  .floating-particles {
+    display: none; /* GPU optimization on mobile */
   }
 }
   

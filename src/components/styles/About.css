@@ -22,7 +22,7 @@
 }
 
 .section-title {
-  font-size: clamp(2.25rem, 3.5vw, 3rem);
+  font-size: clamp(2rem, 3.5vw, 3rem);
   font-weight: 700;
   letter-spacing: -1.5px;
   margin-bottom: 8px;
@@ -39,7 +39,7 @@
 
 .about-main-desc {
   font-family: 'Inter', sans-serif;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   line-height: 1.75;
   color: var(--text-secondary);
   font-weight: 450;
@@ -96,11 +96,17 @@
 }
 
 @media (max-width: 1024px) {
+  .about-section {
+    padding: 80px 16px;
+  }
   .about-layout-grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
   .about-character-stage {
     display: none;
+  }
+  .about-story-card {
+    padding: 20px;
   }
 }
