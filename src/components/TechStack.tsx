@@ -1,214 +1,184 @@
-import * as THREE from "three";
-import { useRef, useMemo, useState, useEffect } from "react";
-import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment } from "@react-three/drei";
-import { EffectComposer, N8AO } from "@react-three/postprocessing";
-import {
-  BallCollider,
-  Physics,
-  RigidBody,
-  CylinderCollider,
-  RapierRigidBody,
-} from "@react-three/rapier";
+import React, { useRef } from "react";
+import { motion, useMotionValue, useSpring } from "framer-motion";
+import "./styles/AIToolbox.css";
 
-const textureLoader = new THREE.TextureLoader();
-const imageUrls = [
-  "/images/react2.webp",
-  "/images/next2.webp",
-  "/images/node2.webp",
-  "/images/express.webp",
-  "/images/mongo.webp",
-  "/images/mysql.webp",
-  "/images/typescript.webp",
-  "/images/javascript.webp",
+import openaiIcon from "../assets/logos/openai.svg";
+import geminiIcon from "../assets/logos/gemini.svg";
+import tensorflowIcon from "../assets/logos/tensorflow.svg";
+import pytorchIcon from "../assets/logos/pytorch.svg";
+import reactIcon from "../assets/logos/react.svg";
+import nextjsIcon from "../assets/logos/nextjs.svg";
+import tailwindIcon from "../assets/logos/tailwindcss.svg";
+import fastapiIcon from "../assets/logos/fastapi.svg";
+import nodejsIcon from "../assets/logos/nodejs.svg";
+import mongodbIcon from "../assets/logos/mongodb.svg";
+import firebaseIcon from "../assets/logos/firebase.svg";
+import gitIcon from "../assets/logos/git.svg";
+import dockerIcon from "../assets/logos/docker.svg";
+import vscodeIcon from "../assets/logos/vscode.svg";
+import googlecloudIcon from "../assets/logos/googlecloud.svg";
+import vercelIcon from "../assets/logos/vercel.svg";
+import flutterIcon from "../assets/logos/flutter.svg";
+import kerasIcon from "../assets/logos/keras.svg";
+
+const techCategories = [
+  {
+    title: "🧠 AI Intelligence",
+    chips: [
+      { name: "OpenAI", desc: "Large Language Models", icon: openaiIcon },
+      { name: "Gemini", desc: "Generative AI", icon: geminiIcon },
+      { name: "TensorFlow", desc: "Deep Learning", icon: tensorflowIcon },
+      { name: "PyTorch", desc: "Neural Networks", icon: pytorchIcon }
+    ]
+  },
+  {
+    title: "⚡ Modern Frontend",
+    chips: [
+      { name: "React", desc: "Modern UI Library", icon: reactIcon },
+      { name: "Next.js", desc: "React Framework", icon: nextjsIcon },
+      { name: "Tailwind CSS", desc: "Utility-first CSS", icon: tailwindIcon }
+    ]
+  },
+  {
+    title: "🛠 Backend",
+    chips: [
+      { name: "FastAPI", desc: "Backend APIs", icon: fastapiIcon },
+      { name: "Node.js", desc: "Runtime Environment", icon: nodejsIcon }
+    ]
+  },
+  {
+    title: "🗄 Databases",
+    chips: [
+      { name: "MongoDB", desc: "NoSQL DB", icon: mongodbIcon },
+      { name: "Firebase", desc: "BaaS Platform", icon: firebaseIcon }
+    ]
+  },
+  {
+    title: "🔧 Developer Tools",
+    chips: [
+      { name: "Git", desc: "Version Control", icon: gitIcon },
+      { name: "Docker", desc: "Containerization", icon: dockerIcon },
+      { name: "VS Code", desc: "Code Editor", icon: vscodeIcon }
+    ]
+  },
+  {
+    title: "☁ Cloud",
+    chips: [
+      { name: "Google Cloud", desc: "Cloud Infrastructure", icon: googlecloudIcon },
+      { name: "Vercel", desc: "Frontend Hosting", icon: vercelIcon }
+    ]
+  },
+  {
+    title: "📚 Currently Learning",
+    chips: [
+      { name: "Flutter", desc: "Cross-platform Mobile", icon: flutterIcon },
+      { name: "Advanced Machine Learning", desc: "Advanced Models", icon: kerasIcon }
+    ]
+  }
 ];
-const textures = imageUrls.map((url) => textureLoader.load(url));
 
-const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
+const MagneticChip = React.memo(({ chip }: { chip: { name: string; desc: string; icon: string } }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  
+  const springX = useSpring(x, { stiffness: 150, damping: 15, mass: 0.1 });
+  const springY = useSpring(y, { stiffness: 150, damping: 15, mass: 0.1 });
 
-const spheres = [...Array(30)].map(() => ({
-  scale: [0.7, 1, 0.8, 1, 1][Math.floor(Math.random() * 5)],
-}));
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+    const distanceX = e.clientX - centerX;
+    const distanceY = e.clientY - centerY;
+    x.set(distanceX * 0.2);
+    y.set(distanceY * 0.2);
+  };
 
-type SphereProps = {
-  vec?: THREE.Vector3;
-  scale: number;
-  r?: typeof THREE.MathUtils.randFloatSpread;
-  material: THREE.MeshPhysicalMaterial;
-  isActive: boolean;
-};
-
-function SphereGeo({
-  vec = new THREE.Vector3(),
-  scale,
-  r = THREE.MathUtils.randFloatSpread,
-  material,
-  isActive,
-}: SphereProps) {
-  const api = useRef<RapierRigidBody | null>(null);
-
-  useFrame((_state, delta) => {
-    if (!isActive) return;
-    delta = Math.min(0.1, delta);
-    const impulse = vec
-      .copy(api.current!.translation())
-      .normalize()
-      .multiply(
-        new THREE.Vector3(
-          -50 * delta * scale,
-          -150 * delta * scale,
-          -50 * delta * scale
-        )
-      );
-
-    api.current?.applyImpulse(impulse, true);
-  });
+  const handleMouseLeave = () => {
+    x.set(0);
+    y.set(0);
+  };
 
   return (
-    <RigidBody
-      linearDamping={0.75}
-      angularDamping={0.15}
-      friction={0.2}
-      position={[r(20), r(20) - 25, r(20) - 10]}
-      ref={api}
-      colliders={false}
-    >
-      <BallCollider args={[scale]} />
-      <CylinderCollider
-        rotation={[Math.PI / 2, 0, 0]}
-        position={[0, 0, 1.2 * scale]}
-        args={[0.15 * scale, 0.275 * scale]}
-      />
-      <mesh
-        castShadow
-        receiveShadow
-        scale={scale}
-        geometry={sphereGeometry}
-        material={material}
-        rotation={[0.3, 1, 1]}
-      />
-    </RigidBody>
-  );
-}
-
-type PointerProps = {
-  vec?: THREE.Vector3;
-  isActive: boolean;
-};
-
-function Pointer({ vec = new THREE.Vector3(), isActive }: PointerProps) {
-  const ref = useRef<RapierRigidBody>(null);
-
-  useFrame(({ pointer, viewport }) => {
-    if (!isActive) return;
-    const targetVec = vec.lerp(
-      new THREE.Vector3(
-        (pointer.x * viewport.width) / 2,
-        (pointer.y * viewport.height) / 2,
-        0
-      ),
-      0.2
-    );
-    ref.current?.setNextKinematicTranslation(targetVec);
-  });
-
-  return (
-    <RigidBody
-      position={[100, 100, 100]}
-      type="kinematicPosition"
-      colliders={false}
+    <motion.div
       ref={ref}
+      className="tech-chip"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      animate={{ y: [0, -5, 0] }}
+      transition={{ 
+        y: {
+          duration: 3 + Math.random() * 2,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: Math.random() * 2
+        }
+      }}
+      whileHover={{ scale: 1.06 }}
+      style={{ x: springX, y: springY }}
     >
-      <BallCollider args={[2]} />
-    </RigidBody>
+      <img src={chip.icon} alt={chip.name} className="chip-logo" loading="lazy" />
+      <div className="chip-content">
+        <span className="chip-name">{chip.name}</span>
+        <span className="chip-desc">{chip.desc}</span>
+      </div>
+    </motion.div>
   );
-}
+});
 
-const TechStack = () => {
-  const [isActive, setIsActive] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY || document.documentElement.scrollTop;
-      const threshold = document
-        .getElementById("work")!
-        .getBoundingClientRect().top;
-      setIsActive(scrollY > threshold);
-    };
-    document.querySelectorAll(".header a").forEach((elem) => {
-      const element = elem as HTMLAnchorElement;
-      element.addEventListener("click", () => {
-        const interval = setInterval(() => {
-          handleScroll();
-        }, 10);
-        setTimeout(() => {
-          clearInterval(interval);
-        }, 1000);
-      });
-    });
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-  const materials = useMemo(() => {
-    return textures.map(
-      (texture) =>
-        new THREE.MeshPhysicalMaterial({
-          map: texture,
-          emissive: "#ffffff",
-          emissiveMap: texture,
-          emissiveIntensity: 0.3,
-          metalness: 0.5,
-          roughness: 1,
-          clearcoat: 0.1,
-        })
-    );
-  }, []);
-
+const TechStack = React.memo(() => {
   return (
-    <div className="techstack">
-      <h2> My Techstack</h2>
+    <div className="toolbox-section" id="techstack">
+      {/* Animated Gradient Mesh */}
+      <div className="toolbox-mesh">
+        <div className="mesh-blob beige" />
+        <div className="mesh-blob blue" />
+        <div className="mesh-blob lavender" />
+      </div>
 
-      <Canvas
-        shadows
-        gl={{ alpha: true, stencil: false, depth: false, antialias: false }}
-        camera={{ position: [0, 0, 20], fov: 32.5, near: 1, far: 100 }}
-        onCreated={(state) => (state.gl.toneMappingExposure = 1.5)}
-        className="tech-canvas"
-      >
-        <ambientLight intensity={1} />
-        <spotLight
-          position={[20, 20, 25]}
-          penumbra={1}
-          angle={0.2}
-          color="white"
-          castShadow
-          shadow-mapSize={[512, 512]}
-        />
-        <directionalLight position={[0, 5, -4]} intensity={2} />
-        <Physics gravity={[0, 0, 0]}>
-          <Pointer isActive={isActive} />
-          {spheres.map((props, i) => (
-            <SphereGeo
-              key={i}
-              {...props}
-              material={materials[Math.floor(Math.random() * materials.length)]}
-              isActive={isActive}
-            />
+      <div className="toolbox-container section-container">
+        {/* Left Side */}
+        <div className="toolbox-left">
+          <h2>Technologies Behind My Work</h2>
+          <p>The tools and technologies I use to build AI-powered products, modern web applications, and scalable software.</p>
+          <a href="#work" className="toolbox-btn" data-cursor="disable">
+            View Projects
+          </a>
+          <div className="toolbox-stats">
+            <div className="toolbox-stat-item">
+              <span className="stat-dot" style={{ background: '#A5D8FF' }}></span>
+              25+ Technologies
+            </div>
+            <div className="toolbox-stat-item">
+              <span className="stat-dot" style={{ background: '#D8B4FE' }}></span>
+              AI • Full Stack
+            </div>
+            <div className="toolbox-stat-item">
+              <span className="stat-dot" style={{ background: '#6EC1E4' }}></span>
+              Currently Learning Daily
+            </div>
+          </div>
+        </div>
+
+        {/* Right Side */}
+        <div className="toolbox-right">
+          {techCategories.map((category, idx) => (
+            <div key={idx} className="tech-category">
+              <h3>{category.title}</h3>
+              <div className="tech-grid">
+                {category.chips.map((chip, cIdx) => (
+                  <MagneticChip key={cIdx} chip={chip} />
+                ))}
+              </div>
+            </div>
           ))}
-        </Physics>
-        <Environment
-          files="/models/char_enviorment.hdr"
-          environmentIntensity={0.5}
-          environmentRotation={[0, 4, 2]}
-        />
-        <EffectComposer enableNormalPass={false}>
-          <N8AO color="#0f002c" aoRadius={2} intensity={1.15} />
-        </EffectComposer>
-      </Canvas>
+        </div>
+      </div>
     </div>
   );
-};
+});
 
 export default TechStack;

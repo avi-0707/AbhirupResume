@@ -1,69 +1,88 @@
-import { MdArrowOutward, MdCopyright } from "react-icons/md";
+import { motion } from "framer-motion";
+import { FiMail, FiLinkedin, FiGithub, FiFileText } from "react-icons/fi";
 import "./styles/Contact.css";
+import logoImg from "../assets/logo/logo.png";
 
 const Contact = () => {
   return (
-    <div className="contact-section section-container" id="contact">
+    <div className="contact-section" id="contact">
+      {/* Background Mesh */}
+      <div className="contact-bg-mesh">
+        <div className="contact-blob beige" />
+        <div className="contact-blob lavender" />
+      </div>
+
       <div className="contact-container">
-        <h3>Contact</h3>
-        <div className="contact-flex">
-          <div className="contact-box">
-            <h4>Email</h4>
-            <p>
-              <a href="mailto:example@mail.com" data-cursor="disable">
-                example@mail.com
-              </a>
-            </p>
-            <h4>Phone</h4>
-            <p>
-              <a href="tel:+9199999999" data-cursor="disable">
-                +91 99999 99999
-              </a>
-            </p>
-          </div>
-          <div className="contact-box">
-            <h4>Social</h4>
-            <a
-              href="https://github.com"
-              target="_blank"
+        <motion.div 
+          className="contact-card"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          viewport={{ once: true }}
+        >
+          <img src={logoImg} alt="Abhirup De Logo" className="contact-logo" />
+
+          <h2 className="contact-heading">
+            Let's Build Something <span>Meaningful</span> Together.
+          </h2>
+
+          <p className="contact-desc">
+            I'm always excited to collaborate on AI products, full-stack applications, research, and innovative ideas.
+            Whether it's an internship, open-source contribution, startup idea, or simply a conversation about technology—I'd love to connect.
+          </p>
+
+          <div className="contact-cta-group">
+            <a 
+              href="mailto:deabhirup68@gmail.com" 
+              className="contact-btn primary"
               data-cursor="disable"
-              className="contact-social"
             >
-              Github <MdArrowOutward />
+              <FiMail /> Get In Touch
             </a>
-            <a
-              href="https://www.linkedin.com"
-              target="_blank"
+            <a 
+              href="#" 
+              className="contact-btn secondary"
               data-cursor="disable"
-              className="contact-social"
             >
-              Linkedin <MdArrowOutward />
-            </a>
-            <a
-              href="https://x.com"
-              target="_blank"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Twitter <MdArrowOutward />
-            </a>
-            <a
-              href="https://www.instagram.com"
-              target="_blank"
-              data-cursor="disable"
-              className="contact-social"
-            >
-              Instagram <MdArrowOutward />
+              <FiFileText /> View Resume
             </a>
           </div>
-          <div className="contact-box">
-            <h2>
-              Designed and Developed <br /> by <span>Moncy Yohannan</span>
-            </h2>
-            <h5>
-              <MdCopyright /> 2024
-            </h5>
+
+          <div className="contact-socials">
+            <a 
+              href="https://github.com/avi-0707" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="social-icon-btn"
+              data-cursor="disable"
+              aria-label="GitHub"
+            >
+              <FiGithub />
+            </a>
+            <a 
+              href="https://www.linkedin.com/in/abhirup-de-2840783b5/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="social-icon-btn"
+              data-cursor="disable"
+              aria-label="LinkedIn"
+            >
+              <FiLinkedin />
+            </a>
+            <a 
+              href="mailto:deabhirup68@gmail.com" 
+              className="social-icon-btn"
+              data-cursor="disable"
+              aria-label="Email"
+            >
+              <FiMail />
+            </a>
           </div>
+        </motion.div>
+
+        <div className="contact-footer">
+          <p>© 2026 Abhirup De</p>
+          <p className="footer-subtext">Built with curiosity, coffee, and countless late-night debugging sessions.</p>
         </div>
       </div>
     </div>

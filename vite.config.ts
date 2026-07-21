@@ -4,4 +4,19 @@ import react from "@vitejs/plugin-react";
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [react()],
+  build: {
+    target: "esnext",
+    minify: "esbuild",
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          three: ["three"],
+          gsap: ["gsap", "@gsap/react"],
+          framer: ["framer-motion"],
+          vendor: ["react", "react-dom", "react-icons"],
+        },
+      },
+    },
+    chunkSizeWarningLimit: 1000,
+  },
 });

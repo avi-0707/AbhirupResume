@@ -1,14 +1,36 @@
-import { useEffect } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
 import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
+import { FiSun, FiMoon } from "react-icons/fi";
 import "./styles/Navbar.css";
+
+import logoImg from "../assets/logo/logo.png";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 export let smoother: ScrollSmoother;
 
 const Navbar = () => {
+  const [theme, setTheme] = useState<"light" | "dark">(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved === "dark" || saved === "light") return saved;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+    const metaTheme = document.getElementById("theme-color-meta");
+    if (metaTheme) {
+      metaTheme.setAttribute("content", theme === "dark" ? "#0B0D10" : "#F8F5EF");
+    }
+  }, [theme]);
+
+  const toggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  }, []);
+
   useEffect(() => {
     smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
@@ -39,19 +61,34 @@ const Navbar = () => {
       ScrollSmoother.refresh(true);
     });
   }, []);
+
   return (
     <>
       <div className="header">
         <a href="/#" className="navbar-title" data-cursor="disable">
-          Logo
+          <img src={logoImg} alt="Abhirup De Logo" className="nav-logo" />
+          <span>Abhirup</span>
         </a>
-        <a
-          href="mailto:example@mail.com"
-          className="navbar-connect"
-          data-cursor="disable"
-        >
-          example@mail.com
-        </a>
+        
+        <div className="nav-actions">
+          <a
+            href="mailto:deabhirup68@gmail.com"
+            className="navbar-connect"
+            data-cursor="disable"
+          >
+            deabhirup68@gmail.com
+          </a>
+
+          <button
+            className="theme-toggle-btn"
+            onClick={toggleTheme}
+            aria-label="Toggle Theme"
+            data-cursor="disable"
+          >
+            {theme === "light" ? <FiMoon className="theme-icon" /> : <FiSun className="theme-icon" />}
+          </button>
+        </div>
+
         <ul>
           <li>
             <a data-href="#about" href="#about">
