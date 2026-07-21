@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — Page Not Found | Abhirup De</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg-color: #0B0D10;
+        --card-bg: rgba(21, 25, 34, 0.85);
+        --text-primary: #F8F9FB;
+        --text-secondary: #9CA3AF;
+        --accent-blue: #6EC1E4;
+        --border-color: rgba(255, 255, 255, 0.08);
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+        font-family: 'Inter', sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        box-sizing: border-box;
+      }
+      .error-card {
+        max-width: 520px;
+        width: 100%;
+        background: var(--card-bg);
+        backdrop-filter: blur(24px) saturate(120%);
+        -webkit-backdrop-filter: blur(24px) saturate(120%);
+        border: 1px solid var(--border-color);
+        border-radius: 28px;
+        padding: 48px 36px;
+        text-align: center;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      }
+      .error-code {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 5rem;
+        font-weight: 700;
+        line-height: 1;
+        margin: 0 0 16px 0;
+        background: linear-gradient(135deg, #6EC1E4 0%, #D8B4FE 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .error-title {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin: 0 0 12px 0;
+      }
+      .error-desc {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin: 0 0 32px 0;
+      }
+      .home-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 14px 32px;
+        background: #3B82F6;
+        color: #FFFFFF;
+        border-radius: 9999px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        text-decoration: none;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+      }
+      .home-btn:hover {
+        background: #2563EB;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 30px rgba(59, 130, 246, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="error-card">
+      <h1 class="error-code">404</h1>
+      <h2 class="error-title">Page Not Found</h2>
+      <p class="error-desc">The page you are looking for doesn't exist or has been moved to another location.</p>
+      <a href="/" class="home-btn">Return to Portfolio</a>
+    </div>
+  </body>
+</html>
